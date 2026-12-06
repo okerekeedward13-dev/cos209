@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Offline study app for BU-209 Backend Engineering: topic summaries, likely exam questions and flashcards.">
+<title>COS 209 Revision</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn rail-toggle" id="railToggle" aria-label="Open topic list" aria-expanded="false" aria-controls="rail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="brand">
+        <div class="brand-mark">209</div>
+        <div class="brand-text">
+          <b>COS 209 Revision</b>
+          <span>Backend Engineering</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" data-view="summary"    aria-selected="true">Summary</button>
+        <button class="tab" role="tab" data-view="questions" aria-selected="false">Pass Questions</button>
+        <button class="tab" role="tab" data-view="flashcards" aria-selected="false">Flashcards</button>
+      </div>
+
+      <button class="icon-btn" id="themeToggle" aria-label="Switch between light and dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="themeIcon">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Topic list">
+    <h2>Contents</h2>
+    <div id="railBody"></div>
+    <div class="rail-actions">
+      <button class="btn" id="railQuick" type="button">Quick revision mode</button>
+      <button class="btn ghost" id="railReset" type="button">Reset all progress</button>
+    </div>
+  </nav>
+
+  <main class="main" id="main">
+    <section class="view" id="view-summary" role="tabpanel"></section>
+    <section class="view" id="view-questions" role="tabpanel" hidden></section>
+    <section class="view" id="view-flashcards" role="tabpanel" hidden></section>
+  </main>
+
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/manifest.js"></script>
+<script src="engine.js"></script>
+<script src="view-summary.js"></script>
+<script src="view-questions.js"></script>
+<script src="view-flashcards.js"></script>
+<script>
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    var d=document.documentElement;
+    var box=document.createElement('div');
+    box.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff;color:#000;font:bold 15px monospace;padding:8px;white-space:pre-wrap';
+    box.textContent='VW='+window.innerWidth+' SCROLLW='+d.scrollWidth+' CLIENTW='+d.clientWidth+' BODYSCROLL='+document.body.scrollWidth+' OVERFLOW='+(d.scrollWidth>d.clientWidth?'YES':'NO');
+    document.body.appendChild(box);
+  },2500);
+});
+</script>
+</body>
+</html>

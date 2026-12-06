@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><title>quiz</title>
+<link rel="stylesheet" href="styles.css">
+<div id="app">
+  <div id="view-summary"></div><div id="view-questions"></div><div id="view-flashcards"></div>
+  <div id="toast"></div>
+</div>
+<script src="data/manifest.js"></script>
+<script src="engine.js"></script>
+<script src="view-summary.js"></script>
+<script src="view-questions.js"></script>
+<script src="view-flashcards.js"></script>
+<pre id="R" style="font:12px monospace;background:#fff;color:#000;padding:8px;white-space:pre-wrap"></pre>
+<script>
+window.__ERRORS=[];
+window.addEventListener('error',function(e){window.__ERRORS.push('ERR '+e.message);});
+var _ce=console.error;console.error=function(){window.__ERRORS.push('cerr');_ce.apply(console,arguments);};
+setTimeout(function(){
+  var out=[],M=window.COS209;
+  function a(n,c,x){out.push((c?'PASS ':'FAIL ')+n+(x?' :: '+x:''));}
+  function $(s){return document.querySelector(s);}
+  try{
+    // switch to quiz mode
+    $('#qModeBtn').click();
+    a('quiz mode entered', $('#qModeBar').style.display!=='none', 'display='+$('#qModeBar').style.display);
+    a('counter set', /Question 1 of/.test($('#qCounter').textContent), $('#qCounter').textContent);
+    a('timer visible', $('#qTimer').hidden===false, 'hidden='+$('#qTimer').hidden);
+    // answer Q1 correctly then Q2 wrongly, then finish
+    var correct = M.questions[0].answer;
+    var opts = document.querySelectorAll('#qList .option');
+    a('options rendered', opts.length>=2, opts.length+' options');
+    var idx = Array.prototype.indexOf.call(opts, opts[correct]);
+    opts[correct].click();
+    a('feedback after correct click', document.querySelectorAll('#qList .feedback').length>0, document.querySelectorAll('#qList .feedback').length+' feedback');
+    // next question, answer wrong
+    $('#qNext').click();
+    var opts2=document.querySelectorAll('#qList .option');
+    var wrongIdx = (M.questions[1].answer+1)%opts2.length;
+    opts2[wrongIdx].click();
+    // finish
+    $('#qSubmit').click();
+    a('score panel shown', $('#qScore').innerHTML.length>0, $('#qScore').innerHTML.length+' chars');
+    a('score mentions retry-wrong', /Retry only what I got wrong/.test($('#qScore').innerHTML), 'yes');
+    a('retry button present', !!$('#qRetryWrong'));
+    a('all answers reviewable', document.querySelectorAll('#qList .qcard').length>0, document.querySelectorAll('#qList .qcard').length+' cards');
+    // click retry wrong
+    if($('#qRetryWrong')){ $('#qRetryWrong').click();
+      a('retry-wrong restarts quiz', /Question 1 of/.test($('#qCounter').textContent), $('#qCounter').textContent);
+    }
+    // prev disabled at start
+    a('prev disabled on first q', $('#qPrev').disabled===true, 'disabled='+$('#qPrev').disabled);
+  }catch(e){ out.push('THREW '+e.message); }
+  a('no console errors', window.__ERRORS.length===0, window.__ERRORS.join(';'));
+  document.getElementById('R').textContent=out.join('\n');
+},3000);
+</script>
