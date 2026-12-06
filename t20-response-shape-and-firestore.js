@@ -1,0 +1,261 @@
+/* Topic: the 201 response shape and the success:true contract; Firestore setup and firebase.js.
+   Source: Deep Dive slide 10; Team Practical slide 5. */
+(function () {
+  const M = window.COS209;
+
+  M.topics.push({
+    id: 'response-shape-and-firestore',
+    part: 'E',
+    order: 200,
+    title: 'The 201 Response Shape and the Firestore Setup',
+    deck: 'Deep Dive · Team Practical',
+    slides: 'Deep Dive 10 · Team Practical 5',
+    icon: '📦',
+    summary: [
+      `**Step 7 — the response.** The answer travels back to Ada's frontend. The wire format is exactly seven lines: **HTTP/1.1 201 Created**, **Content-Type: application/json**, then \`{"success":true,"data":{"id":"7xQ2kLm9PaZ1","title":"Jollof rice","price":1500,"category":"food"}}\`.`,
+      `Why each line: the **status line 201 Created** is set by \`res.status(201)\`; the **Content-Type** is added by \`res.json()\` so the frontend knows to parse JSON; **\`success: true\` is our agreed shape for every endpoint**; and **\`data:\` holds the listing with Firestore's ID and Ada's fields**. The frontend rule is simple: **if res.status is 201, show "Posted successfully."**`,
+      `On the database side, **Firebase Firestore replaces listings.json**. Dev A sets up Firebase in five steps, **never commits the service key**, and Firestore stores **collections of documents** — the listings collection holds one document per listing, with an **auto-generated ID**.`
+    ],
+    bullets: [
+      `The response travels back to Ada's frontend. Line 1: **HTTP/1.1 201 Created**. Line 2: **Content-Type: application/json**. Lines 3-7: the JSON body \`{"success":true,"data":{"id":"7xQ2kLm9PaZ1","title":"Jollof rice","price":1500,"category":"food"}}\`.`,
+      `Line 1 — status line: **201 Created, set by \`res.status(201)\`.**`,
+      `Line 2 — **added by \`res.json()\`, so the frontend knows to parse JSON.**`,
+      `Line 3 — **\`success: true\` is our agreed shape for every endpoint.**`,
+      `Lines 4-7 — **\`data:\` the listing with Firestore's ID and Ada's fields.**`,
+      `Frontend rule: **if res.status is 201, show "Posted successfully."**`,
+      `The error side uses the same shape with \`success: false\` and a \`message\`, so **the frontend checks one field**.`,
+      `**Firebase Firestore replaces listings.json.**`,
+      `Dev A setup step 1: **create a project in the Firebase console**.`,
+      `Dev A setup step 2: **Build, Firestore Database, Create** (test mode for class only).`,
+      `Dev A setup step 3: **Project settings, Service accounts, Generate private key**.`,
+      `Dev A setup step 4: **save as \`serviceAccountKey.json\` and add it to \`.gitignore\`**.`,
+      `Dev A setup step 5: **\`npm install express firebase-admin dotenv\`**.`,
+      `**Firestore stores collections of documents: the listings collection holds one document per listing, with an auto-generated ID.**`
+    ],
+    keyTerms: [
+      { term: '201 Created', def: 'The status code for a successful create, set by res.status(201).' },
+      { term: 'success: true', def: 'The agreed response shape for every endpoint — the frontend checks one field.' },
+      { term: 'data', def: 'The payload key holding the listing with Firestore’s ID and Ada’s fields.' },
+      { term: 'Firestore collection', def: 'A named set of documents — the listings collection holds one document per listing.' },
+      { term: 'serviceAccountKey.json', def: 'The generated private key file. Save it locally and add it to .gitignore — never commit it.' }
+    ],
+    table: {
+      head: ['Line of the response', 'What it is', 'Why'],
+      rows: [
+        ['1', 'HTTP/1.1 201 Created', 'Status line, set by res.status(201)'],
+        ['2', 'Content-Type: application/json', 'Added by res.json(), so the frontend knows to parse JSON'],
+        ['3', '"success": true', 'The agreed shape for every endpoint'],
+        ['4-7', '"data": { id, title, price, category }', 'The listing with Firestore’s ID and Ada’s fields']
+      ]
+    },
+    table2: {
+      head: ['Dev A setup step', 'What to do'],
+      rows: [
+        ['1', 'Create a project in the Firebase console'],
+        ['2', 'Build, Firestore Database, Create (test mode for class only)'],
+        ['3', 'Project settings, Service accounts, Generate private key'],
+        ['4', 'Save as serviceAccountKey.json and add it to .gitignore'],
+        ['5', 'npm install express firebase-admin dotenv']
+      ]
+    },
+    code: {
+      lang: 'http',
+      label: 'The response on the wire',
+      code: 'HTTP/1.1 201 Created\nContent-Type: application/json\n{"success":true,"data":{\n  "id":"7xQ2kLm9PaZ1",\n  "title":"Jollof rice",\n  "price":1500,\n  "category":"food"}}'
+    },
+    diagram: {
+      title: 'Firestore shape',
+      type: 'grid',
+      items: [
+        'Collection: listings',
+        'Document 1 — id: 7xQ2kLm9PaZ1, title: Jollof rice, price: 1500, category: food',
+        'Document 2 — one per listing',
+        'IDs are auto-generated by Firestore'
+      ],
+      caption: 'Firestore stores collections of documents: the listings collection holds one document per listing, with an auto-generated ID.'
+    },
+    quick: [
+      `The response: **HTTP/1.1 201 Created**, **Content-Type: application/json**, then \`{"success":true,"data":{"id":"7xQ2kLm9PaZ1","title":"Jollof rice","price":1500,"category":"food"}}\`.`,
+      `**201 Created** is set by \`res.status(201)\`. The **Content-Type** is added by \`res.json()\`.`,
+      `**success: true is the agreed shape for every endpoint** — errors use \`success: false\` and a \`message\`, so the frontend checks one field.`,
+      `**data:** holds the listing with Firestore's ID and Ada's fields.`,
+      `Frontend: **if res.status is 201, show "Posted successfully."**`,
+      `**Firebase Firestore replaces listings.json.**`,
+      `Dev A setup: **create a project in the Firebase console → Build, Firestore Database, Create (test mode for class only) → Project settings, Service accounts, Generate private key → save as serviceAccountKey.json and add it to .gitignore → npm install express firebase-admin dotenv**.`,
+      `**Firestore stores collections of documents — the listings collection holds one document per listing, with an auto-generated ID.**`
+    ],
+    src: 'Deep Dive slide 10 · Team Practical slide 5'
+  });
+
+  M.questions.push(
+    {
+      id: 'rs-q1', topic: 'response-shape-and-firestore', type: 'mcq', likelihood: 'High',
+      q: 'What is the agreed JSON shape for every endpoint in this API?',
+      options: [
+        '{ "success": true, "data": { ... } }',
+        '{ "status": "ok", "result": { ... } }',
+        '{ "error": null, "listing": { ... } }',
+        '{ "data": { ... } } with no status field'
+      ],
+      answer: 0,
+      explain: `**\`success: true\` is our agreed shape for every endpoint**, and errors send \`success: false\` with a message — so the frontend checks one field.`,
+      ref: 'Deep Dive · slide 10'
+    },
+    {
+      id: 'rs-q2', topic: 'response-shape-and-firestore', type: 'mcq', likelihood: 'High',
+      q: 'Which code sets the 201 status code?',
+      options: ['res.json()', 'res.status(201)', 'res.send()', 'res.writeHead(201)'],
+      answer: 1,
+      explain: `**Status line: 201 Created, set by res.status(201).** The Content-Type header is added by \`res.json()\`, not the status.`,
+      ref: 'Deep Dive · slide 10'
+    },
+    {
+      id: 'rs-q3', topic: 'response-shape-and-firestore', type: 'mcq', likelihood: 'High',
+      q: 'What happens to the generated private key after Dev A creates it?',
+      options: [
+        'It is committed to GitHub so the team can use it',
+        'It is saved as serviceAccountKey.json and added to .gitignore',
+        'It is emailed to the whole team',
+        'It is pasted into app.js'
+      ],
+      answer: 1,
+      explain: `**Save as serviceAccountKey.json and add it to .gitignore** — the key stays local and is never committed.`,
+      ref: 'Team Practical · slide 5'
+    },
+    {
+      id: 'rs-q4', topic: 'response-shape-and-firestore', type: 'mcq', likelihood: 'Medium',
+      q: 'What does the data field contain?',
+      options: [
+        'The Firestore ID and the listing fields',
+        'Only the status code',
+        'An error message',
+        'The request headers'
+      ],
+      answer: 0,
+      explain: `**Lines 4-7 — data: the listing with Firestore's ID and Ada's fields** — id, title, price and category.`,
+      ref: 'Deep Dive · slide 10'
+    },
+    {
+      id: 'rs-q5', topic: 'response-shape-and-firestore', type: 'mcq', likelihood: 'Medium',
+      q: 'How is the Firestore listings collection shaped?',
+      options: [
+        'One document per listing, with an auto-generated ID',
+        'One row per listing in a table, with a manual ID',
+        'One key-value pair per field',
+        'A single JSON file'
+      ],
+      answer: 0,
+      explain: `**Firestore stores collections of documents: the listings collection holds one document per listing, with an auto-generated ID.**`,
+      ref: 'Team Practical · slide 5'
+    },
+    {
+      id: 'rs-q6', topic: 'response-shape-and-firestore', type: 'mcq', likelihood: 'Medium',
+      q: 'Which npm packages does Dev A install?',
+      options: [
+        'express, firebase-admin, dotenv',
+        'express, mongoose, nodemon',
+        'firebase, react, axios',
+        'express, firestore, jsonwebtoken'
+      ],
+      answer: 0,
+      explain: `Step 5: **npm install express firebase-admin dotenv.**`,
+      ref: 'Team Practical · slide 5'
+    },
+    {
+      id: 'rs-q7', topic: 'response-shape-and-firestore', type: 'tf', likelihood: 'High',
+      q: 'The frontend shows "Posted successfully" when res.status is 201.',
+      options: ['True', 'False'],
+      answer: 0,
+      explain: `True. **Frontend: if res.status is 201, show "Posted successfully."**`,
+      ref: 'Deep Dive · slide 10'
+    },
+    {
+      id: 'rs-q8', topic: 'response-shape-and-firestore', type: 'tf', likelihood: 'High',
+      q: 'The Content-Type: application/json header is added by res.json().',
+      options: ['True', 'False'],
+      answer: 0,
+      explain: `True. **Added by res.json(), so the frontend knows to parse JSON.**`,
+      ref: 'Deep Dive · slide 10'
+    },
+    {
+      id: 'rs-q9', topic: 'response-shape-and-firestore', type: 'tf', likelihood: 'Medium',
+      q: 'Firestore replaces the listings.json file as the database.',
+      options: ['True', 'False'],
+      answer: 0,
+      explain: `True. **Firebase Firestore replaces listings.json.**`,
+      ref: 'Team Practical · slide 5'
+    },
+    {
+      id: 'rs-q10', topic: 'response-shape-and-firestore', type: 'fill', likelihood: 'High',
+      q: 'The success flag in every response is ______.',
+      answer: 'true',
+      accept: ['true'],
+      explain: `**success: true** on the way out, **success: false** with a message on the way back.`,
+      ref: 'Deep Dive · slide 10'
+    },
+    {
+      id: 'rs-q11', topic: 'response-shape-and-firestore', type: 'fill', likelihood: 'Medium',
+      q: 'The Firestore collection that holds one document per listing is called ______.',
+      answer: 'listings',
+      accept: ['listings'],
+      explain: `**The listings collection holds one document per listing, with an auto-generated ID.**`,
+      ref: 'Team Practical · slide 5'
+    },
+    {
+      id: 'rs-q12', topic: 'response-shape-and-firestore', type: 'fill', likelihood: 'Medium',
+      q: 'The private key file must be added to ______ so it is never committed.',
+      answer: '.gitignore',
+      accept: ['.gitignore', 'gitignore'],
+      explain: `**Save as serviceAccountKey.json and add it to .gitignore.**`,
+      ref: 'Team Practical · slide 5'
+    },
+    {
+      id: 'rs-q13', topic: 'response-shape-and-firestore', type: 'short', likelihood: 'High',
+      q: 'Write out the full successful response for POST /api/listings, and explain each part.',
+      answer: 'HTTP/1.1 201 Created, then Content-Type: application/json, then {"success":true,"data":{"id":"7xQ2kLm9PaZ1","title":"Jollof rice","price":1500,"category":"food"}}. The 201 status line is set by res.status(201). The Content-Type header is added by res.json() so the frontend knows to parse JSON. success: true is the agreed shape for every endpoint. The data field holds the listing with Firestore’s ID and Ada’s fields — id, title, price and category.',
+      accept: [
+        '201 created with content type application json and a body of success true and data holding the firestore id title jollof rice price 1500 and category food; the status comes from res.status(201) and the header from res.json',
+        'the response is 201 created, application json, then success true and data with the id, title, price and category; success true is the agreed shape and data carries the firestore id and the fields'
+      ],
+      explain: `Slide 10 lists the wire format and then explains every line.`,
+      ref: 'Deep Dive · slide 10'
+    },
+    {
+      id: 'rs-q14', topic: 'response-shape-and-firestore', type: 'short', likelihood: 'High',
+      q: 'Give the five steps for setting up Firebase Firestore, and say why the service key must never be committed.',
+      answer: '1) Create a project in the Firebase console. 2) Build, Firestore Database, Create — test mode for class only. 3) Project settings, Service accounts, Generate private key. 4) Save as serviceAccountKey.json and add it to .gitignore. 5) npm install express firebase-admin dotenv. The key must never be committed because it is a private credential that grants access to the project — keeping it out of Git (via .gitignore) means it stays on Dev A’s machine and cannot leak through the repository.',
+      accept: [
+        'create a project, build firestore database create in test mode, project settings service accounts generate private key, save as serviceaccountkey.json and gitignore it, then npm install express firebase-admin dotenv; the key is a private credential so it must not leak through git',
+        'firebase project, firestore database created, generate a private key from service accounts, save it as serviceaccountkey.json and add to gitignore, install the packages; it is a secret credential'
+      ],
+      explain: `Slide 5 gives the five steps; the .gitignore instruction is the deck\'s own safeguard on the private key.`,
+      ref: 'Team Practical · slide 5'
+    },
+    {
+      id: 'rs-q15', topic: 'response-shape-and-firestore', type: 'code', likelihood: 'Medium',
+      q: 'Write the JSON body that a successful POST /api/listings returns for Ada\'s Jollof rice listing.',
+      answer: '{"success":true,"data":{"id":"7xQ2kLm9PaZ1","title":"Jollof rice","price":1500,"category":"food"}}',
+      accept: [
+        '{"success":true,"data":{"id":"7xQ2kLm9PaZ1","title":"Jollof rice","price":1500,"category":"food"}}',
+        'success true with a data object containing id 7xQ2kLm9PaZ1, title Jollof rice, price 1500 and category food'
+      ],
+      explain: `Slide 10, lines 3 to 7 — the id is Firestore\'s auto-generated one, the rest are Ada\'s fields.`,
+      ref: 'Deep Dive · slide 10'
+    }
+  );
+
+  M.cards.push(
+    { id: 'rs-c1', topic: 'response-shape-and-firestore', front: 'Write the successful POST /api/listings response.', back: 'HTTP/1.1 201 Created\nContent-Type: application/json\n{"success":true,"data":{"id":"7xQ2kLm9PaZ1","title":"Jollof rice","price":1500,"category":"food"}}', tag: 'term' },
+    { id: 'rs-c2', topic: 'response-shape-and-firestore', front: 'What sets the 201 status line?', back: 'res.status(201).', tag: 'term' },
+    { id: 'rs-c3', topic: 'response-shape-and-firestore', front: 'What adds the Content-Type header?', back: 'res.json() — so the frontend knows to parse JSON.', tag: 'term' },
+    { id: 'rs-c4', topic: 'response-shape-and-firestore', front: 'What is the agreed response shape?', back: 'success: true with data on success; success: false with a message on error — so the frontend checks one field.', tag: 'concept' },
+    { id: 'rs-c5', topic: 'response-shape-and-firestore', front: 'What goes in the data field?', back: 'The listing with Firestore’s ID and Ada’s fields — id, title, price, category.', tag: 'term' },
+    { id: 'rs-c6', topic: 'response-shape-and-firestore', front: 'What does the frontend do when res.status is 201?', back: 'Show "Posted successfully."', tag: 'term' },
+    { id: 'rs-c7', topic: 'response-shape-and-firestore', front: 'What replaces listings.json?', back: 'Firebase Firestore.', tag: 'term' },
+    { id: 'rs-c8', topic: 'response-shape-and-firestore', front: 'List the five Firebase setup steps.', back: 'Create a project in the Firebase console; Build, Firestore Database, Create (test mode for class only); Project settings, Service accounts, Generate private key; save as serviceAccountKey.json and add it to .gitignore; npm install express firebase-admin dotenv.', tag: 'term' },
+    { id: 'rs-c9', topic: 'response-shape-and-firestore', front: 'Why must the service key stay out of Git?', back: 'It is a private credential, so it is saved as serviceAccountKey.json locally and added to .gitignore.', tag: 'concept' },
+    { id: 'rs-c10', topic: 'response-shape-and-firestore', front: 'How does Firestore organise the listings?', back: 'As collections of documents — the listings collection holds one document per listing, with an auto-generated ID.', tag: 'term' },
+    { id: 'rs-c11', topic: 'response-shape-and-firestore', front: 'Which packages does Dev A install?', back: 'express, firebase-admin and dotenv.', tag: 'term' },
+    { id: 'rs-c12', topic: 'response-shape-and-firestore', front: 'Which Firestore security mode does the class use?', back: 'Test mode — for class only.', tag: 'term' }
+  );
+})();
